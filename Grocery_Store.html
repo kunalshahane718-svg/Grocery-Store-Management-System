@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fresh Grocery Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#222;
+    padding-bottom:110px;
+}
+
+header{
+    background:#f6f2e8;
+    padding:16px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+
+.store-title{
+    text-align:center;
+    font-size:24px;
+    font-weight:700;
+    color:#2e8b57;
+    margin-bottom:12px;
+}
+
+.search-bar{
+    display:flex;
+    align-items:center;
+    background:#fff;
+    border:1px solid #ddd;
+    border-radius:18px;
+    padding:12px 16px;
+    gap:10px;
+}
+
+.search-bar input{
+    border:none;
+    outline:none;
+    width:100%;
+    font-size:18px;
+    background:transparent;
+}
+
+.search-icon{
+    font-size:20px;
+    color:#666;
+}
+
+.container{
+    width:94%;
+    max-width:1200px;
+    margin:18px auto;
+}
+
+.filters{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    padding-bottom:10px;
+    margin-bottom:18px;
+}
+
+.filter-btn{
+    background:#fff;
+    border:1px solid #e1e1e1;
+    border-radius:14px;
+    padding:12px 18px;
+    font-size:15px;
+    white-space:nowrap;
+    cursor:pointer;
+    box-shadow:0 2px 6px rgba(0,0,0,0.04);
+}
+
+.section{
+    margin-bottom:24px;
+}
+
+.section h2{
+    font-size:20px;
+    margin-bottom:14px;
+    color:#222;
+}
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:16px;
+}
+
+.product-card{
+    background:#fff;
+    border-radius:18px;
+    padding:12px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.07);
+    position:relative;
+}
+
+.product-card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:14px;
+    background:#f3f3f3;
+}
+
+.heart{
+    position:absolute;
+    top:18px;
+    right:18px;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    font-size:14px;
+}
+
+.weight{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    color:#555;
+    font-size:13px;
+    margin-top:10px;
+}
+
+.dot{
+    width:10px;
+    height:10px;
+    border:2px solid #2e8b57;
+    border-radius:2px;
+}
+
+.product-name{
+    font-size:16px;
+    font-weight:600;
+    line-height:1.4;
+    margin:8px 0 6px;
+    min-height:44px;
+}
+
+.rating{
+    color:#f4b400;
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.delivery{
+    color:#3b7d2a;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.stock{
+    color:#e45a3c;
+    font-size:13px;
+    margin-bottom:6px;
+}
+
+.price-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:8px;
+    gap:10px;
+}
+
+.price-wrap{
+    display:flex;
+    flex-direction:column;
+}
+
+.price{
+    font-size:24px;
+    font-weight:700;
+}
+
+.mrp{
+    font-size:13px;
+    color:#888;
+    text-decoration:line-through;
+}
+
+.add-btn{
+    background:#fff;
+    color:#2e8b57;
+    border:2px solid #2e8b57;
+    border-radius:12px;
+    padding:9px 18px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.qty-controls{
+    display:none;
+    align-items:center;
+    background:#2e8b57;
+    color:#fff;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.qty-controls button{
+    border:none;
+    background:transparent;
+    color:#fff;
+    width:34px;
+    height:38px;
+    font-size:22px;
+    cursor:pointer;
+    font-weight:700;
+}
+
+.qty-controls span{
+    min-width:28px;
+    text-align:center;
+    font-weight:700;
+}
+
+.card-note{
+    font-size:12px;
+    color:#777;
+    margin-top:3px;
+}
+
+.cart-box, .customer-box, .payment-box, .history-box, .admin-box{
+    background:#fff;
+    border-radius:18px;
+    padding:18px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.07);
+    margin-bottom:18px;
+}
+
+.customer-box h2,
+.cart-box h2,
+.payment-box h2,
+.history-box h2,
+.admin-box h2{
+    margin-bottom:12px;
+}
+
+input, textarea, select{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    margin-bottom:10px;
+    font-size:14px;
+    outline:none;
+}
+
+.place-order-btn{
+    width:100%;
+    background:#2e8b57;
+    color:#fff;
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+#cartList li, #history li{
+    margin-bottom:8px;
+    line-height:1.6;
+}
+
+.total{
+    font-size:20px;
+    color:#2e8b57;
+    font-weight:700;
+    margin-top:10px;
+}
+
+.success{
+    background:#d4edda;
+    color:#155724;
+    padding:12px;
+    border-radius:10px;
+    margin-top:12px;
+}
+
+.error{
+    background:#f8d7da;
+    color:#721c24;
+    padding:12px;
+    border-radius:10px;
+    margin-top:12px;
+}
+
+.admin-box{
+    border:2px dashed #2e8b57;
+}
+
+.floating-cart{
+    position:fixed;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:16px;
+    width:min(92%,460px);
+    background:#2e8b57;
+    color:#fff;
+    border-radius:22px;
+    padding:14px 18px;
+    display:none;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1100;
+    box-shadow:0 10px 24px rgba(0,0,0,0.25);
+}
+
+.floating-cart-left{
+    display:flex;
+    flex-direction:column;
+}
+
+.floating-cart-left strong{
+    font-size:18px;
+}
+
+.floating-cart-left span{
+    font-size:14px;
+}
+
+.open-cart-btn{
+    background:#fff;
+    color:#2e8b57;
+    border:none;
+    border-radius:12px;
+    padding:10px 16px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.payment-method-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:12px;
+    margin-bottom:12px;
+}
+
+.pay-option{
+    border:1.5px solid #ddd;
+    border-radius:14px;
+    padding:14px;
+    cursor:pointer;
+    transition:0.25s ease;
+    background:#fff;
+}
+
+.pay-option.active{
+    border-color:#2e8b57;
+    box-shadow:0 4px 12px rgba(46,139,87,0.15);
+    background:#f7fff9;
+}
+
+.pay-option-title{
+    font-size:15px;
+    font-weight:600;
+    color:#222;
+}
+
+.pay-option-sub{
+    font-size:12px;
+    color:#666;
+    margin-top:4px;
+}
+
+#qrSection{
+    display:none;
+    text-align:center;
+    margin-top:12px;
+    padding:16px;
+    border:1px dashed #2e8b57;
+    border-radius:14px;
+    background:#f8fff9;
+}
+
+#qrSection img{
+    border:3px solid #2e8b57;
+    border-radius:12px;
+    margin:10px 0;
+}
+
+.real-card-box{
+    display:none;
+    margin-top:12px;
+    background:linear-gradient(135deg,#1d3557,#274c77,#457b9d);
+    border-radius:18px;
+    padding:18px;
+    color:white;
+    box-shadow:0 10px 24px rgba(0,0,0,0.18);
+}
+
+.real-card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.secure-tag{
+    background:rgba(255,255,255,0.18);
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.card-brands{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+}
+
+.card-brands span{
+    background:rgba(255,255,255,0.18);
+    padding:6px 10px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.card-preview{
+    background:rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:16px;
+    padding:18px;
+    margin-bottom:16px;
+}
+
+.preview-chip{
+    width:46px;
+    height:34px;
+    background:linear-gradient(135deg,#e0b84f,#c99700);
+    border-radius:8px;
+    margin-bottom:20px;
+}
+
+.preview-number{
+    letter-spacing:3px;
+    font-size:20px;
+    margin-bottom:14px;
+    font-weight:500;
+}
+
+.preview-bottom{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    font-size:12px;
+    text-transform:uppercase;
+}
+
+.preview-label{
+    opacity:0.8;
+    font-size:10px;
+    margin-bottom:4px;
+}
+
+.card-form{
+    background:#fff;
+    color:#222;
+    border-radius:14px;
+    padding:14px;
+}
+
+.card-form input{
+    margin-bottom:12px;
+}
+
+.card-row{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:12px;
+}
+
+.small-note{
+    font-size:12px;
+    color:#666;
+    margin-top:4px;
+}
+
+@media(max-width:600px){
+    .products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .product-card img{
+        height:130px;
+    }
+
+    .price{
+        font-size:20px;
+    }
+
+    .search-bar input{
+        font-size:16px;
+    }
+
+    .card-row{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .preview-number{
+        font-size:18px;
+        letter-spacing:2px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="store-title">Fresh Grocery Store</div>
+    <div class="search-bar">
+        <span class="search-icon">←</span>
+        <input type="text" id="searchInput" placeholder="Search items..." onkeyup="filterProducts()">
+        <span class="search-icon">🎤</span>
+    </div>
+</header>
+
+<div class="container">
+
+    <div class="filters">
+        <button class="filter-btn">Filters</button>
+        <button class="filter-btn">Sort</button>
+        <button class="filter-btn">Price</button>
+        <button class="filter-btn">Diet Preference</button>
+    </div>
+
+    <div class="customer-box">
+        <h2>Customer Details</h2>
+        <input type="text" id="name" placeholder="Full Name">
+        <input type="text" id="phone" placeholder="Contact Number">
+        <textarea id="address" placeholder="Address"></textarea>
+    </div>
+
+    <div class="section">
+        <h2>Available Items</h2>
+
+        <div class="products" id="productsGrid">
+
+            <div class="product-card product-item" data-name="rice">
+                <div class="heart">♡</div>
+                <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c" alt="Rice">
+                <div class="weight"><span class="dot"></span> 1 kg</div>
+                <div class="product-name">Premium Rice Pack</div>
+                <div class="rating">★★★★★ <span style="color:#666;">(1481)</span></div>
+                <div class="delivery">🕒 14 MINS</div>
+                <div class="stock">Only 2 left</div>
+                <div class="price-row">
+                    <div class="price-wrap">
+                        <div class="price">₹50</div>
+                        <div class="mrp">₹60</div>
+                    </div>
+                    <button class="add-btn" id="addBtn-Rice" onclick="addItem('Rice',50)">ADD</button>
+                    <div class="qty-controls" id="qtyBox-Rice">
+                        <button onclick="changeQty('Rice',50,-1)">−</button>
+                        <span id="qty-Rice">1</span>
+                        <button onclick="changeQty('Rice',50,1)">+</button>
+                    </div>
+                </div>
+                <div class="card-note">2 options</div>
+            </div>
+
+            <div class="product-card product-item" data-name="milk">
+                <div class="heart">♡</div>
+                <img src="https://images.unsplash.com/photo-1550583724-b2692b85b150" alt="Milk">
+                <div class="weight"><span class="dot"></span> 500 ml</div>
+                <div class="product-name">Fresh Milk Packet</div>
+                <div class="rating">★★★★★ <span style="color:#666;">(1780)</span></div>
+                <div class="delivery">🕒 14 MINS</div>
+                <div class="price-row">
+                    <div class="price-wrap">
+                        <div class="price">₹30</div>
+                        <div class="mrp">₹35</div>
+                    </div>
+                    <button class="add-btn" id="addBtn-Milk" onclick="addItem('Milk',30)">ADD</button>
+                    <div class="qty-controls" id="qtyBox-Milk">
+                        <button onclick="changeQty('Milk',30,-1)">−</button>
+                        <span id="qty-Milk">1</span>
+                        <button onclick="changeQty('Milk',30,1)">+</button>
+                    </div>
+                </div>
+                <div class="card-note">2 options</div>
+            </div>
+
+            <div class="product-card product-item" data-name="bread">
+                <div class="heart">♡</div>
+                <img src="https://images.unsplash.com/photo-1608198093002-ad4e005484ec" alt="Bread">
+                <div class="weight"><span class="dot"></span> 400 g</div>
+                <div class="product-name">Soft Bread Pack</div>
+                <div class="rating">★★★★★ <span style="color:#666;">(2850)</span></div>
+                <div class="delivery">🕒 14 MINS</div>
+                <div class="price-row">
+                    <div class="price-wrap">
+                        <div class="price">₹25</div>
+                        <div class="mrp">₹30</div>
+                    </div>
+                    <button class="add-btn" id="addBtn-Bread" onclick="addItem('Bread',25)">ADD</button>
+                    <div class="qty-controls" id="qtyBox-Bread">
+                        <button onclick="changeQty('Bread',25,-1)">−</button>
+                        <span id="qty-Bread">1</span>
+                        <button onclick="changeQty('Bread',25,1)">+</button>
+                    </div>
+                </div>
+                <div class="card-note">2 options</div>
+            </div>
+
+            <div class="product-card product-item" data-name="eggs">
+                <div class="heart">♡</div>
+                <img src="https://images.unsplash.com/photo-1506976785307-8732e854ad03" alt="Eggs">
+                <div class="weight"><span class="dot"></span> 12 pcs</div>
+                <div class="product-name">Farm Fresh Eggs</div>
+                <div class="rating">★★★★★ <span style="color:#666;">(920)</span></div>
+                <div class="delivery">🕒 14 MINS</div>
+                <div class="price-row">
+                    <div class="price-wrap">
+                        <div class="price">₹60</div>
+                        <div class="mrp">₹68</div>
+                    </div>
+                    <button class="add-btn" id="addBtn-Eggs" onclick="addItem('Eggs',60)">ADD</button>
+                    <div class="qty-controls" id="qtyBox-Eggs">
+                        <button onclick="changeQty('Eggs',60,-1)">−</button>
+                        <span id="qty-Eggs">1</span>
+                        <button onclick="changeQty('Eggs',60,1)">+</button>
+                    </div>
+                </div>
+                <div class="card-note">1 option</div>
+            </div>
+
+            <div class="product-card product-item" data-name="chips">
+                <div class="heart">♡</div>
+                <img src="https://images.unsplash.com/photo-1585238342028-4f9c3d4d0e5f" alt="Chips">
+                <div class="weight"><span class="dot"></span> 52 g</div>
+                <div class="product-name">Crunchy Potato Chips</div>
+                <div class="rating">★★★★★ <span style="color:#666;">(4730)</span></div>
+                <div class="delivery">🕒 14 MINS</div>
+                <div class="stock">Only 2 left</div>
+                <div class="price-row">
+                    <div class="price-wrap">
+                        <div class="price">₹20</div>
+                        <div class="mrp">₹25</div>
+                    </div>
+                    <button class="add-btn" id="addBtn-Chips" onclick="addItem('Chips',20)">ADD</button>
+                    <div class="qty-controls" id="qtyBox-Chips">
+                        <button onclick="changeQty('Chips',20,-1)">−</button>
+                        <span id="qty-Chips">1</span>
+                        <button onclick="changeQty('Chips',20,1)">+</button>
+                    </div>
+                </div>
+                <div class="card-note">3 options</div>
+            </div>
+
+            <div class="product-card product-item" data-name="apple">
+                <div class="heart">♡</div>
+                <img src="https://images.unsplash.com/photo-1567306226416-28f0efdc88ce" alt="Apple">
+                <div class="weight"><span class="dot"></span> 1 kg</div>
+                <div class="product-name">Fresh Apples</div>
+                <div class="rating">★★★★★ <span style="color:#666;">(1030)</span></div>
+                <div class="delivery">🕒 14 MINS</div>
+                <div class="price-row">
+                    <div class="price-wrap">
+                        <div class="price">₹80</div>
+                        <div class="mrp">₹95</div>
+                    </div>
+                    <button class="add-btn" id="addBtn-Apples" onclick="addItem('Apples',80)">ADD</button>
+                    <div class="qty-controls" id="qtyBox-Apples">
+                        <button onclick="changeQty('Apples',80,-1)">−</button>
+                        <span id="qty-Apples">1</span>
+                        <button onclick="changeQty('Apples',80,1)">+</button>
+                    </div>
+                </div>
+                <div class="card-note">2 options</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="cart-box" id="cartSection">
+        <h2>Cart</h2>
+        <ul id="cartList"></ul>
+        <div class="total">Total: ₹<span id="total">0</span></div>
+    </div>
+
+    <div class="payment-box">
+        <h2>Payment Method</h2>
+
+        <div class="payment-method-grid">
+            <div class="pay-option" id="cashOption" onclick="selectPayment('Cash')">
+                <div class="pay-option-title">Cash</div>
+                <div class="pay-option-sub">Pay at delivery / pickup</div>
+            </div>
+
+            <div class="pay-option" id="upiOption" onclick="selectPayment('UPI')">
+                <div class="pay-option-title">UPI</div>
+                <div class="pay-option-sub">Pay using UPI QR</div>
+            </div>
+
+            <div class="pay-option" id="cardOption" onclick="selectPayment('Card')">
+                <div class="pay-option-title">Card</div>
+                <div class="pay-option-sub">Credit / Debit / RuPay</div>
+            </div>
+        </div>
+
+        <input type="hidden" id="payment" value="">
+
+        <div id="qrSection">
+            <h3>Scan & Pay</h3>
+            <p>Total Amount: ₹<span id="qrAmount">0</span></p>
+            <img src="phonepayqr.jpeg" width="200" alt="QR">
+            <p id="upiLink" style="margin-top:10px;"></p>
+        </div>
+
+        <div class="real-card-box" id="realCardBox">
+            <div class="real-card-top">
+                <div class="secure-tag">🔒 Secure Payment</div>
+                <div class="card-brands">
+                    <span>VISA</span>
+                    <span>Mastercard</span>
+                    <span>RuPay</span>
+                </div>
+            </div>
+
+            <div class="card-preview">
+                <div class="preview-chip"></div>
+                <div class="preview-number" id="previewNumber">#### #### #### ####</div>
+                <div class="preview-bottom">
+                    <div>
+                        <div class="preview-label">Card Holder</div>
+                        <div id="previewName">YOUR NAME</div>
+                    </div>
+                    <div>
+                        <div class="preview-label">Expires</div>
+                        <div id="previewExpiry">MM/YY</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-form">
+                <input type="text" id="cardName" placeholder="Card Holder Name" oninput="updateCardPreview()">
+                <input type="text" id="cardNumber" placeholder="Card Number" maxlength="19" oninput="formatCardNumber(this); updateCardPreview()">
+                <div class="card-row">
+                    <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" oninput="formatExpiry(this); updateCardPreview()">
+                    <input type="password" id="cvv" placeholder="CVV" maxlength="3">
+                </div>
+                <div class="small-note">Your card details are shown here for UI demo purpose only.</div>
+            </div>
+        </div>
+    </div>
+
+    <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+    <div id="message"></div>
+
+    <div class="history-box">
+        <h2>Past Orders</h2>
+        <ul id="history"></ul>
+    </div>
+
+    <div class="admin-box">
+        <h2>Admin Dashboard</h2>
+        <p>Total Orders: <span id="adminOrders">0</span></p>
+        <p>Total Revenue: ₹<span id="adminRevenue">0</span></p>
+    </div>
+
+</div>
+
+<div class="floating-cart" id="floatingCart">
+    <div class="floating-cart-left">
+        <strong>View cart</strong>
+        <span><span id="cartItemsCount">0</span> items</span>
+    </div>
+    <div>₹<span id="floatingTotal">0</span></div>
+    <button class="open-cart-btn" onclick="scrollToCart()">Open</button>
+</div>
+
+<script>
+let cart = {};
+let total = 0;
+let totalOrders = 0;
+let totalRevenue = 0;
+
+function addItem(item, price){
+    if(!cart[item]){
+        cart[item] = { price: price, qty: 1 };
+    } else {
+        cart[item].qty += 1;
+    }
+
+    document.getElementById("addBtn-" + item).style.display = "none";
+    document.getElementById("qtyBox-" + item).style.display = "flex";
+    document.getElementById("qty-" + item).textContent = cart[item].qty;
+
+    updateCart();
+}
+
+function changeQty(item, price, change){
+    if(!cart[item]) return;
+
+    cart[item].qty += change;
+
+    if(cart[item].qty <= 0){
+        delete cart[item];
+        document.getElementById("addBtn-" + item).style.display = "inline-block";
+        document.getElementById("qtyBox-" + item).style.display = "none";
+    } else {
+        document.getElementById("qty-" + item).textContent = cart[item].qty;
+    }
+
+    updateCart();
+}
+
+function updateCart(){
+    let cartList = document.getElementById("cartList");
+    cartList.innerHTML = "";
+    total = 0;
+    let itemCount = 0;
+
+    for(let item in cart){
+        let qty = cart[item].qty;
+        let price = cart[item].price;
+        let subtotal = qty * price;
+        total += subtotal;
+        itemCount += qty;
+
+        let li = document.createElement("li");
+        li.innerHTML = `${item} - ₹${price} × ${qty} = <strong>₹${subtotal}</strong>`;
+        cartList.appendChild(li);
+    }
+
+    document.getElementById("total").textContent = total;
+    document.getElementById("qrAmount").textContent = total;
+    document.getElementById("floatingTotal").textContent = total;
+    document.getElementById("cartItemsCount").textContent = itemCount;
+    document.getElementById("floatingCart").style.display = itemCount > 0 ? "flex" : "none";
+
+    let payment = document.getElementById("payment").value;
+    if(payment === "UPI"){
+        let upiId = "yourstore@upi";
+        let link = "upi://pay?pa=" + upiId + "&pn=FreshStore&am=" + total;
+        document.getElementById("upiLink").innerHTML =
+        "<a href='" + link + "' style='color:#2e8b57;font-weight:600;'>Click Here to Pay ₹" + total + "</a>";
+    }
+}
+
+function scrollToCart(){
+    document.getElementById("cartSection").scrollIntoView({behavior:"smooth"});
+}
+
+function clearPaymentSelection(){
+    document.getElementById("cashOption").classList.remove("active");
+    document.getElementById("upiOption").classList.remove("active");
+    document.getElementById("cardOption").classList.remove("active");
+    document.getElementById("qrSection").style.display = "none";
+    document.getElementById("realCardBox").style.display = "none";
+}
+
+function selectPayment(method){
+    document.getElementById("payment").value = method;
+    clearPaymentSelection();
+
+    if(method === "Cash"){
+        document.getElementById("cashOption").classList.add("active");
+    } else if(method === "UPI"){
+        document.getElementById("upiOption").classList.add("active");
+        document.getElementById("qrSection").style.display = "block";
+
+        let upiId = "yourstore@upi";
+        let link = "upi://pay?pa=" + upiId + "&pn=FreshStore&am=" + total;
+        document.getElementById("upiLink").innerHTML =
+        "<a href='" + link + "' style='color:#2e8b57;font-weight:600;'>Click Here to Pay ₹" + total + "</a>";
+    } else if(method === "Card"){
+        document.getElementById("cardOption").classList.add("active");
+        document.getElementById("realCardBox").style.display = "block";
+    }
+}
+
+function formatCardNumber(input){
+    let value = input.value.replace(/\D/g, "").substring(0,16);
+    let formatted = value.match(/.{1,4}/g);
+    input.value = formatted ? formatted.join(" ") : "";
+}
+
+function formatExpiry(input){
+    let value = input.value.replace(/\D/g, "").substring(0,4);
+    if(value.length >= 3){
+        input.value = value.substring(0,2) + "/" + value.substring(2,4);
+    } else {
+        input.value = value;
+    }
+}
+
+function updateCardPreview(){
+    let name = document.getElementById("cardName").value.trim();
+    let number = document.getElementById("cardNumber").value.trim();
+    let expiry = document.getElementById("expiry").value.trim();
+
+    document.getElementById("previewName").textContent = name ? name.toUpperCase() : "YOUR NAME";
+    document.getElementById("previewNumber").textContent = number ? number : "#### #### #### ####";
+    document.getElementById("previewExpiry").textContent = expiry ? expiry : "MM/YY";
+}
+
+function validateCardDetails(){
+    let cardName = document.getElementById("cardName").value.trim();
+    let cardNumber = document.getElementById("cardNumber").value.replace(/\s/g, "");
+    let expiry = document.getElementById("expiry").value.trim();
+    let cvv = document.getElementById("cvv").value.trim();
+
+    if(cardName === "") return false;
+    if(cardNumber.length !== 16) return false;
+    if(!/^\d{2}\/\d{2}$/.test(expiry)) return false;
+    if(cvv.length !== 3 || !/^\d{3}$/.test(cvv)) return false;
+
+    return true;
+}
+
+function placeOrder(){
+    let name = document.getElementById("name").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let address = document.getElementById("address").value.trim();
+    let payment = document.getElementById("payment").value;
+    let messageBox = document.getElementById("message");
+
+    messageBox.innerHTML = "";
+
+    if(!name || !phone || !address || Object.keys(cart).length === 0 || !payment){
+        messageBox.innerHTML = "<div class='error'>Please complete all details, add items to cart, and choose a payment method.</div>";
+        return;
+    }
+
+    if(payment === "Card" && !validateCardDetails()){
+        messageBox.innerHTML = "<div class='error'>Please enter valid card details.</div>";
+        return;
+    }
+
+    let orderId = "ORD" + Math.floor(Math.random() * 10000);
+    let items = Object.keys(cart).map(item => item + " x" + cart[item].qty).join(", ");
+
+    totalOrders++;
+    totalRevenue += total;
+
+    document.getElementById("adminOrders").textContent = totalOrders;
+    document.getElementById("adminRevenue").textContent = totalRevenue;
+
+    let li = document.createElement("li");
+    li.innerHTML =
+    "<strong>Order ID:</strong> " + orderId +
+    "<br><strong>Name:</strong> " + name +
+    "<br><strong>Items:</strong> " + items +
+    "<br><strong>Total:</strong> ₹" + total +
+    "<br><strong>Payment:</strong> " + payment +
+    "<hr>";
+
+    document.getElementById("history").appendChild(li);
+
+    let paymentMessage = "";
+    if(payment === "Cash"){
+        paymentMessage = "Please keep cash ready at delivery or pickup.";
+    } else if(payment === "UPI"){
+        paymentMessage = "UPI payment selected successfully.";
+    } else if(payment === "Card"){
+        paymentMessage = "Card payment processed securely.";
+    }
+
+    messageBox.innerHTML =
+    "<div class='success'>✅ Order Placed Successfully!<br>Order ID: " + orderId + "<br>" + paymentMessage + "</div>";
+
+    resetStore();
+}
+
+function resetStore(){
+    cart = {};
+    total = 0;
+    updateCart();
+
+    const items = ["Rice","Milk","Bread","Eggs","Chips","Apples"];
+    items.forEach(item => {
+        document.getElementById("addBtn-" + item).style.display = "inline-block";
+        document.getElementById("qtyBox-" + item).style.display = "none";
+        document.getElementById("qty-" + item).textContent = "1";
+    });
+
+    document.getElementById("payment").value = "";
+    clearPaymentSelection();
+
+    document.getElementById("cardName").value = "";
+    document.getElementById("cardNumber").value = "";
+    document.getElementById("expiry").value = "";
+    document.getElementById("cvv").value = "";
+    updateCardPreview();
+}
+
+function filterProducts(){
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let products = document.querySelectorAll(".product-item");
+
+    products.forEach(product => {
+        let name = product.getAttribute("data-name");
+        if(name.includes(input)){
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>
